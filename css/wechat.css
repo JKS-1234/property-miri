@@ -1,0 +1,39 @@
+/* WeChat contact widget (harmonized with portal palette) */
+.contact-fab { position: fixed; bottom: 20px; left: 20px; z-index: 999; font-family: var(--font-display, sans-serif); }
+.contact-fab-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--primary, #0f2942); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 11px 18px; border-radius: 8px; font: 600 14px var(--font-display, sans-serif); cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.22); transition: background-color 0.16s, transform 0.16s; }
+.contact-fab-btn:hover, .contact-fab-btn[aria-expanded="true"] { background: var(--accent, #d92638); border-color: var(--accent, #d92638); color: #fff; }
+.contact-fab-menu { position: absolute; bottom: calc(100% + 8px); left: 0; display: flex; flex-direction: column; gap: 6px; min-width: 170px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.18); }
+.contact-fab-menu[hidden] { display: none; }
+.contact-fab-menu a, .contact-fab-menu button { display: block; width: 100%; text-align: left; padding: 10px 14px; border: 0; border-radius: 6px; font: 600 14px var(--font-display, sans-serif); text-decoration: none; cursor: pointer; }
+.contact-fab-menu .contact-fab-wa { background: #15803d; color: #fff; }
+.contact-fab-menu button { background: var(--primary, #0f2942); color: #fff; }
+.contact-fab-menu a:hover, .contact-fab-menu button:hover { filter: brightness(1.08); }
+.contact-fab-btn:focus-visible, .contact-fab-menu a:focus-visible, .contact-fab-menu button:focus-visible, .wechat-dialog button:focus-visible, .wechat-link:focus-visible { outline: 2px solid var(--accent, #d92638); outline-offset: 2px; }
+.wechat-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.contact-section .wechat-link { color: var(--primary, #0f2942); }
+footer .wechat-link { color: rgba(255,255,255,0.78); text-decoration: none; }
+footer .wechat-link:hover { color: #fff; text-decoration: underline; }
+
+#wechat-modal { position: fixed; inset: 0; z-index: 3300; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15,23,42,0.72); }
+#wechat-modal[hidden], #wechat-modal [hidden] { display: none; }
+.wechat-dialog { position: relative; width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 22px 22px; text-align: center; font-family: var(--font-body, sans-serif); box-shadow: 0 20px 50px rgba(15,23,42,0.28); }
+.wechat-dialog h2 { color: var(--primary, #0f2942); font-size: 1.25rem; margin: 0 0 6px; }
+.wechat-id { margin: 0 0 16px; font-size: 1rem; color: #475569; }
+.wechat-id strong { color: var(--primary, #0f2942); user-select: all; -webkit-user-select: all; }
+.wechat-dialog .wechat-actions { display: flex; flex-direction: column; gap: 10px; }
+.wechat-dialog .wechat-actions button { padding: 11px 16px; border-radius: 6px; font: 600 0.94rem var(--font-display, sans-serif); cursor: pointer; border: 1px solid var(--primary, #0f2942); transition: background-color 0.15s, color 0.15s; }
+.wechat-dialog [data-wechat-copy] { background: var(--primary, #0f2942); color: #fff; }
+.wechat-dialog [data-wechat-qr] { background: #fff; color: var(--primary, #0f2942); }
+.wechat-dialog .wechat-actions button:hover { background: var(--accent, #d92638); border-color: var(--accent, #d92638); color: #fff; }
+.wechat-status { min-height: 1.4em; margin: 8px 0 0; color: #15803d; font-weight: 600; font-size: 0.9rem; }
+.wechat-qr-panel { margin-top: 12px; }
+.wechat-qr-panel img { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 8px; border: 1px solid #e2e8f0; border-radius: 8px; }
+.wechat-qr-panel p { margin: 0; color: #475569; font-size: 0.88rem; }
+.wechat-close { position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: #64748b; cursor: pointer; padding: 4px 10px; }
+.wechat-close:hover { color: #0f172a; }
+html.wechat-open { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .contact-fab { bottom: 14px; left: 12px; }
+  .contact-fab-btn { padding: 9px 14px; font-size: 13px; }
+}
